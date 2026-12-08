@@ -50,7 +50,6 @@ meps_design <-
 		one = 1 ,
 		
 		insured_december_31st = ifelse( ins22x %in% 1:2 , as.numeric( ins22x == 1 ) , NA )
-		
 	)
 sum( weights( meps_design , "sampling" ) != 0 )
 

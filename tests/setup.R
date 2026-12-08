@@ -23,7 +23,7 @@ meps_cons_df <-
 	meps_sas_import( "https://meps.ahrq.gov/mepsweb/data_files/pufs/h243/h243v9.zip" )
 
 meps_brr_df <-
-	meps_sas_import( "https://meps.ahrq.gov/mepsweb/data_files/pufs/h036brr/h36brr22v9.zip" )
+	meps_sas_import( "https://meps.ahrq.gov/mepsweb/data_files/pufs/h036brr/h36brr24v9.zip" )
 meps_df <- merge( meps_cons_df , meps_brr_df )
 
 stopifnot( nrow( meps_df ) == nrow( meps_cons_df ) )

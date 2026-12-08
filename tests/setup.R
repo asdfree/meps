@@ -6,11 +6,13 @@ library(haven)
 meps_sas_import <-
 	function( this_url ){
 		
-		this_tf <- tempfile()
+		tf_zip <- tempfile()
 		
-		download.file( this_url , this_tf , mode = 'wb' )
-		
-		this_tbl <- read_sas( this_tf )
+		download.file( this_url , tf_zip , mode = 'wb' )
+
+		tf_sas7bdat <- unzip( tf_zip , exdir = tempdir() )
+
+		this_tbl <- read_sas( tf_sas7bdat )
 
 		this_df <- data.frame( this_tbl )
 		
@@ -18,7 +20,6 @@ meps_sas_import <-
 		
 		this_df
 	}
-
 meps_cons_df <-
 	meps_sas_import( "https://meps.ahrq.gov/mepsweb/data_files/pufs/h243/h243v9.zip" )
 
